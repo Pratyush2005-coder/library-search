@@ -6,10 +6,15 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Matches your compiled binary in the same folder as server.js
-const BINARY_NAME = process.platform === "win32" ? "library_search.exe" : "./library_search";
+const BINARY_NAME = process.platform === "win32" ? "library_search.exe" : "library_search";
 const BINARY_PATH = path.join(__dirname, BINARY_NAME);
 
-app.use(express.static(path.join(__dirname, "public")));
+// Serve static files (index.html, style.css) from the root folder
+app.use(express.static(__dirname));
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
 app.get("/api/search", (req, res) => {
   const title = (req.query.title || "").trim();
@@ -38,6 +43,6 @@ app.get("/api/search", (req, res) => {
   );
 });
 
-app.listen(PORT, () => {
-  console.log(`Library search running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Library search running on port ${PORT}`);
 });
