@@ -1,0 +1,104 @@
+101|Introduction to Algorithms|Thomas H. Cormen|DSA|English|1
+102|Data Structures Using C|Reema Thareja|DSA|English|1
+103|Operating System Concepts|Abraham Silberschatz|Core CS|English|0
+104|Pathar Panchali|Bibhutibhushan Bandyopadhyay|Literature & Fiction|Bengali|1
+105|The C Programming Language|Brian W. Kernighan|Programming|English|1
+106|Clean Code|Robert C. Martin|Programming|English|1
+107|The Pragmatic Programmer|David Thomas|Programming|English|0
+108|Design Patterns|Erich Gamma|Programming|English|1
+109|Code Complete|Steve McConnell|Programming|English|1
+110|Refactoring|Martin Fowler|Programming|English|0
+111|Effective Java|Joshua Bloch|Programming|English|1
+112|Python Crash Course|Eric Matthes|Programming|English|1
+113|Automate the Boring Stuff with Python|Al Sweigart|Programming|English|1
+114|Learning Python|Mark Lutz|Programming|English|0
+115|Java: The Complete Reference|Herbert Schildt|Programming|English|1
+116|Head First Java|Kathy Sierra|Programming|English|1
+117|JavaScript The Definitive Guide|David Flanagan|Programming|English|1
+118|Eloquent JavaScript|Marijn Haverbeke|Programming|English|0
+119|HTML and CSS|Jon Duckett|Programming|English|1
+120|Introduction to the Theory of Computation|Michael Sipser|Core CS|English|1
+121|Computer Networks|Andrew S. Tanenbaum|Core CS|English|1
+122|Computer Organization and Design|David Patterson|Core CS|English|0
+123|Modern Operating Systems|Andrew S. Tanenbaum|Core CS|English|1
+124|Database System Concepts|Abraham Silberschatz|Core CS|English|1
+125|Fundamentals of Database Systems|Ramez Elmasri|Core CS|English|1
+126|Compilers: Principles Techniques and Tools|Alfred V. Aho|Core CS|English|0
+127|Computer Architecture: A Quantitative Approach|John Hennessy|Core CS|English|1
+128|Artificial Intelligence: A Modern Approach|Stuart Russell|AI & Data|English|1
+129|Pattern Recognition and Machine Learning|Christopher Bishop|AI & Data|English|0
+130|Deep Learning|Ian Goodfellow|AI & Data|English|1
+131|Hands-On Machine Learning|Aurelien Geron|AI & Data|English|1
+132|Python for Data Analysis|Wes McKinney|AI & Data|English|1
+133|The Elements of Statistical Learning|Trevor Hastie|AI & Data|English|0
+134|Machine Learning Yearning|Andrew Ng|AI & Data|English|1
+135|Data Mining Concepts and Techniques|Jiawei Han|AI & Data|English|1
+136|Information Retrieval|Christopher Manning|AI & Data|English|1
+137|Statistics|David Freedman|Math & Logic|English|1
+138|Discrete Mathematics and Its Applications|Kenneth Rosen|Math & Logic|English|1
+139|Linear Algebra and Its Applications|Gilbert Strang|Math & Logic|English|0
+140|Introduction to Linear Algebra|Gilbert Strang|Math & Logic|English|1
+141|Concrete Mathematics|Ronald Graham|Math & Logic|English|1
+142|A First Course in Probability|Sheldon Ross|Math & Logic|English|0
+143|How to Solve It|George Polya|Math & Logic|English|1
+144|Mathematical Circles|Fomin and Others|Math & Logic|English|1
+145|The Man Who Knew Infinity|Robert Kanigel|Science & General|English|1
+146|A Brief History of Time|Stephen Hawking|Science & General|English|1
+147|The Selfish Gene|Richard Dawkins|Science & General|English|0
+148|Cosmos|Carl Sagan|Science & General|English|1
+149|A Short History of Nearly Everything|Bill Bryson|Science & General|English|1
+150|The Origin of Species|Charles Darwin|Science & General|English|0
+151|Surely You're Joking Mr. Feynman|Richard Feynman|Science & General|English|1
+152|Astrophysics for People in a Hurry|Neil deGrasse Tyson|Science & General|English|1
+153|The Elegant Universe|Brian Greene|Science & General|English|0
+154|Silent Spring|Rachel Carson|Science & General|English|1
+155|Pather Panchali|Bibhutibhushan Bandyopadhyay|Literature & Fiction|Bengali|1
+156|Gitanjali|Rabindranath Tagore|Literature & Fiction|Bengali|1
+157|Chokher Bali|Rabindranath Tagore|Literature & Fiction|Bengali|0
+158|Kabuliwala|Rabindranath Tagore|Literature & Fiction|Bengali|1
+159|Feluda Samagra|Satyajit Ray|Literature & Fiction|Bengali|1
+160|Palli Samaj|Sarat Chandra Chattopadhyay|Literature & Fiction|Bengali|0
+161|Devdas|Sarat Chandra Chattopadhyay|Literature & Fiction|Bengali|1
+162|Hajar Churashir Maa|Mahasweta Devi|Literature & Fiction|Bengali|1
+163|Aranyak|Bibhutibhushan Bandyopadhyay|Literature & Fiction|Bengali|1
+164|Shrikant|Sarat Chandra Chattopadhyay|Literature & Fiction|Bengali|0
+165|Godan|Munshi Premchand|Literature & Fiction|Hindi|1
+166|Gaban|Munshi Premchand|Literature & Fiction|Hindi|1
+167|Nirmala|Munshi Premchand|Literature & Fiction|Hindi|0
+168|Gunahon Ka Devta|Dharmvir Bharati|Literature & Fiction|Hindi|1
+169|Madhushala|Harivansh Rai Bachchan|Literature & Fiction|Hindi|1
+170|Rashmirathi|Ramdhari Singh Dinkar|Literature & Fiction|Hindi|0
+171|Kamayani|Jaishankar Prasad|Literature & Fiction|Hindi|1
+172|Maila Aanchal|Phanishwar Nath Renu|Literature & Fiction|Hindi|1
+173|Raag Darbari|Shrilal Shukla|Literature & Fiction|Hindi|0
+174|Kitne Pakistan|Kamleshwar|Literature & Fiction|Hindi|1
+175|Pride and Prejudice|Jane Austen|Literature & Fiction|English|1
+176|Jane Eyre|Charlotte Bronte|Literature & Fiction|English|0
+177|Wuthering Heights|Emily Bronte|Literature & Fiction|English|1
+178|Great Expectations|Charles Dickens|Literature & Fiction|English|1
+179|A Tale of Two Cities|Charles Dickens|Literature & Fiction|English|0
+180|Oliver Twist|Charles Dickens|Literature & Fiction|English|1
+181|The Great Gatsby|F. Scott Fitzgerald|Literature & Fiction|English|1
+182|To Kill a Mockingbird|Harper Lee|Literature & Fiction|English|1
+183|The Catcher in the Rye|J. D. Salinger|Literature & Fiction|English|0
+184|The Old Man and the Sea|Ernest Hemingway|Literature & Fiction|English|1
+185|Animal Farm|George Orwell|Literature & Fiction|English|1
+186|Nineteen Eighty-Four|George Orwell|Literature & Fiction|English|0
+187|Brave New World|Aldous Huxley|Literature & Fiction|English|1
+188|Lord of the Flies|William Golding|Literature & Fiction|English|1
+189|The Hobbit|J. R. R. Tolkien|Literature & Fiction|English|0
+190|The Lord of the Rings|J. R. R. Tolkien|Literature & Fiction|English|1
+191|Harry Potter and the Philosopher's Stone|J. K. Rowling|Literature & Fiction|English|1
+192|The Alchemist|Paulo Coelho|Literature & Fiction|English|0
+193|The Little Prince|Antoine de Saint-Exupery|Literature & Fiction|English|1
+194|War and Peace|Leo Tolstoy|Literature & Fiction|English|1
+195|Crime and Punishment|Fyodor Dostoevsky|Literature & Fiction|English|0
+196|The Brothers Karamazov|Fyodor Dostoevsky|Literature & Fiction|English|1
+197|One Hundred Years of Solitude|Gabriel Garcia Marquez|Literature & Fiction|English|1
+198|Life of Pi|Yann Martel|Literature & Fiction|English|0
+199|The Kite Runner|Khaled Hosseini|Literature & Fiction|English|1
+200|The Book Thief|Markus Zusak|Literature & Fiction|English|1
+201|Algorithms|Robert Sedgewick|DSA|English|1
+202|Algorithm Design Manual|Steven Skiena|DSA|English|0
+203|Competitive Programming|Steven Halim|DSA|English|1
+204|The Art of Computer Programming|Donald Knuth|DSA|English|0

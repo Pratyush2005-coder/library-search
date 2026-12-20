@@ -1,0 +1,13 @@
+{
+  "name": "library-search-system-dsa",
+  "version": "1.0.0",
+  "description": "Library book search system using C DSA logic with an HTML/CSS frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:c": "gcc library_search.c -o library_search"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
