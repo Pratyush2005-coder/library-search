@@ -50,6 +50,7 @@ body {
 
 .main-search-row input {
   flex: 1;
+  min-width: 0;
   padding: 0.65rem 0.9rem;
   font-size: 0.95rem;
   border: 1px solid #cbd5e1;
@@ -115,6 +116,7 @@ body {
 
 .filter-group input,
 .filter-group select {
+  width: 100%;
   padding: 0.55rem 0.7rem;
   font-size: 0.9rem;
   border: 1px solid #cbd5e1;
@@ -239,13 +241,85 @@ body {
   color: #64748b;
 }
 
+/* Mobile Responsive Fixes */
 @media (max-width: 640px) {
+  body {
+    padding: 1.1rem 0.75rem;
+  }
+
+  .page-header {
+    margin-bottom: 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .page-header p {
+    font-size: 0.88rem;
+  }
+
+  .search-panel {
+    padding: 0.95rem;
+  }
+
+  .main-search-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .main-search-row input {
+    flex: 1 1 100%;
+    font-size: 16px;
+  }
+
+  .main-search-row .btn-primary,
+  .main-search-row .btn-secondary {
+    flex: 1;
+    padding: 0.65rem 0.75rem;
+  }
+
   .filters-grid {
     grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .filter-group input,
+  .filter-group select {
+    font-size: 16px;
+  }
+
+  .stats-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin: 0.9rem 0 0.65rem;
   }
 
   .book-item {
     flex-direction: column;
     align-items: flex-start;
+    padding: 0.85rem 0.95rem;
+    gap: 0.65rem;
+  }
+
+  .book-main {
+    width: 100%;
+  }
+
+  .book-title-row {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .book-title {
+    font-size: 0.98rem;
+    word-break: break-word;
+  }
+
+  .book-meta {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 0.4rem;
   }
 }
