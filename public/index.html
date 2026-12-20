@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Book Search System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Library Book Search</h1>
+      <p>Search by initial book letters or filter by author, topic, and language</p>
+    </header>
+
+    <!-- Search & Filter Panel -->
+    <section class="search-panel">
+      <form id="searchForm">
+        <div class="main-search-row">
+          <input
+            type="text"
+            id="titleInput"
+            placeholder="Type initial letters of book name (e.g., Alg, Dat, Cle)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary">Search</button>
+          <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
+        </div>
+
+        <div class="filters-grid">
+          <div class="filter-group">
+            <label for="authorInput">Author Name</label>
+            <input
+              type="text"
+              id="authorInput"
+              placeholder="e.g., Cormen, Thareja"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label for="tagSelect">Topic / Tag</label>
+            <select id="tagSelect">
+              <option value="">All Topics</option>
+              <option value="DSA">DSA</option>
+              <option value="Programming">Programming</option>
+              <option value="Core CS">Core CS</option>
+              <option value="Math & Logic">Math &amp; Logic</option>
+              <option value="AI & Data">AI &amp; Data</option>
+              <option value="Literature & Fiction">Literature &amp; Fiction</option>
+              <option value="Science & General">Science &amp; General</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="langSelect">Language</label>
+            <select id="langSelect">
+              <option value="">All Languages</option>
+              <option value="English">English</option>
+              <option value="Bengali">Bengali</option>
+              <option value="Hindi">Hindi</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- DSA Stats Bar -->
+    <div class="stats-bar" id="statsBar">
+      <span id="resultSummary">Loading catalog...</span>
+      <span class="dsa-badge" id="algoBadge">Engine: C DSA</span>
+    </div>
+
+    <!-- Vertical Results List -->
+    <main>
+      <ul class="book-list" id="bookList"></ul>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById("searchForm");
+    const titleInput = document.getElementById("titleInput");
+    const authorInput = document.getElementById("authorInput");
+    const tagSelect = document.getElementById("tagSelect");
+    const langSelect = document.getElementById("langSelect");
+    const resetBtn = document.getElementById("resetBtn");
+    const bookList = document.getElementById("bookList");
+    const resultSummary = document.getElementById("resultSummary");
+    const algoBadge = document.getElementById("algoBadge");
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function fetchBooks() {
+      const params = new URLSearchParams({
+        title: titleInput.value.trim(),
+        author: authorInput.value.trim(),
+        tag: tagSelect.value,
+        lang: langSelect.value
+      });
+
+      try {
+        const res = await fetch(`/api/search?${params.toString()}`);
+        const data = await res.json();
+
+        if (!res.ok) {
+          resultSummary.textContent = data.error || "Error fetching results.";
+          bookList.innerHTML = "";
+          return;
+        }
+
+        renderResults(data);
+      } catch (err) {
+        resultSummary.textContent = "Could not connect to server.";
+        bookList.innerHTML = "";
+      }
+    }
+
+    function renderResults(data) {
+      const books = data.results || [];
+      resultSummary.textContent = `Showing ${books.length} of ${data.totalCatalog ?? books.length} books`;
+      algoBadge.textContent = `${data.algorithm || "Search"} • Comparisons: ${data.comparisons ?? 0}`;
+
+      if (books.length === 0) {
+        bookList.innerHTML = `
+          <li class="empty-state">
+            No matching books found. Try fewer starting letters or clear a filter.
+          </li>
+        `;
+        return;
+      }
+
+      bookList.innerHTML = books
+        .map(
+          (book) => `
+          <li class="book-item">
+            <div class="book-main">
+              <div class="book-title-row">
+                <span class="book-id">#${escapeHtml(book.id)}</span>
+                <h2 class="book-title">${escapeHtml(book.title)}</h2>
+              </div>
+              <p class="book-author">by ${escapeHtml(book.author || "Unknown Author")}</p>
+            </div>
+
+            <div class="book-meta">
+              <span class="pill pill-tag">${escapeHtml(book.tag)}</span>
+              <span class="pill pill-lang">${escapeHtml(book.language)}</span>
+              <span class="status ${book.available ? "status-available" : "status-issued"}">
+                ${book.available ? "Available" : "Issued"}
+              </span>
+            </div>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    // Live search as user types initial letters or changes filters
+    let debounceTimer;
+    function scheduleSearch() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(fetchBooks, 180);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      fetchBooks();
+    });
+
+    titleInput.addEventListener("input", scheduleSearch);
+    authorInput.addEventListener("input", scheduleSearch);
+    tagSelect.addEventListener("change", fetchBooks);
+    langSelect.addEventListener("change", fetchBooks);
+
+    resetBtn.addEventListener("click", () => {
+      titleInput.value = "";
+      authorInput.value = "";
+      tagSelect.value = "";
+      langSelect.value = "";
+      fetchBooks();
+    });
+
+    // Load full sorted catalog on initial page open
+    fetchBooks();
+  </script>
+</body>
+</html>
