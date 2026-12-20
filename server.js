@@ -1,19 +1,29 @@
 const express = require("express");
 const { execFile } = require("child_process");
 const path = require("path");
+const fs = require("fs");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Matches your compiled binary in the same folder as server.js
 const BINARY_NAME = process.platform === "win32" ? "library_search.exe" : "library_search";
 const BINARY_PATH = path.join(__dirname, BINARY_NAME);
 
-// Serve static files (index.html, style.css) from the root folder
+// Serve from 'public' first, then fall back to root if uploaded flat to GitHub
+app.use(express.static(path.join(__dirname, "public")));
 app.use(express.static(__dirname));
 
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+  const publicIndex = path.join(__dirname, "public", "index.html");
+  const rootIndex = path.join(__dirname, "index.html");
+
+  if (fs.existsSync(publicIndex)) {
+    res.sendFile(publicIndex);
+  } else if (fs.existsSync(rootIndex)) {
+    res.sendFile(rootIndex);
+  } else {
+    res.status(404).send("index.html not found.");
+  }
 });
 
 app.get("/api/search", (req, res) => {
